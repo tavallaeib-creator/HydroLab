@@ -1,5 +1,5 @@
 import { ArrowLeft, ArrowUpLeft, AudioLines, BookOpen, Mic2, Sparkles } from 'lucide-react'
-import { Helmet } from 'react-helmet-async'
+import { Seo } from '../components/Seo'
 import type { CSSProperties } from 'react'
 import { useSiteData } from '../contexts/SiteDataContext'
 import { PodcastCard } from '../components/PodcastCard'
@@ -10,7 +10,7 @@ export function HomePage() {
   const guideTeacher = data.teachers.find((teacher) => teacher.id === data.settings.guide_teacher_id)
   return (
     <>
-      <Helmet><title>روایت صداها | {data.settings.school_name}</title><meta name="description" content="روایت‌هایی از دنیای دانش‌آموزی، به روایت دانش‌آموزان دبیرستان فرزانگان شهرقدس" /></Helmet>
+      <Seo title={`روایت صداها | ${data.settings.school_name}`} description="روایت‌هایی از دنیای دانش‌آموزی، به روایت دانش‌آموزان دبیرستان فرزانگان شهرقدس" />
       {usingSampleData && <div className="sample-notice"><span /> محتوای سایت فعلاً از داده‌های پیش‌فرض پروژه نمایش داده می‌شود؛ برای مدیریت آنلاین، اتصال پایگاه داده لازم است.</div>}
       <main>
         <section className="hero-section">
