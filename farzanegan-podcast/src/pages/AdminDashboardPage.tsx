@@ -43,12 +43,12 @@ export function AdminDashboardPage() {
   const fetchAll = useCallback(async () => {
     if (!supabase) return
     const [p, s, t, st, rel, teacherRel] = await Promise.all([
-      supabase.from('podcasts').select('*').order('position'),
-      supabase.from('students').select('*').order('full_name'),
-      supabase.from('teachers').select('*').order('full_name'),
-      supabase.from('school_settings').select('*').eq('id', 1).maybeSingle(),
-      supabase.from('podcast_students').select('podcast_id, student_id'),
-      supabase.from('podcast_teachers').select('podcast_id, teacher_id'),
+      supabase!.from('podcasts').select('*').order('position'),
+      supabase!.from('students').select('*').order('full_name'),
+      supabase!.from('teachers').select('*').order('full_name'),
+      supabase!.from('school_settings').select('*').eq('id', 1).maybeSingle(),
+      supabase!.from('podcast_students').select('podcast_id, student_id'),
+      supabase!.from('podcast_teachers').select('podcast_id, teacher_id'),
     ])
     const failure = [p, s, t, st, rel, teacherRel].find((item) => item.error)?.error
     if (failure) throw failure
@@ -73,11 +73,11 @@ export function AdminDashboardPage() {
     const verify = async () => {
       if (!isSupabaseConfigured || !supabase) { setChecking(false); return }
       try {
-        const { data: sessionData } = await supabase.auth.getSession()
+        const { data: sessionData } = await supabase!.auth.getSession()
         if (!sessionData.session) { navigate('/admin/login', { replace: true }); return }
-        const { data: adminResult, error } = await supabase.rpc('is_admin')
+        const { data: adminResult, error } = await supabase!.rpc('is_admin')
         if (error || adminResult !== true) {
-          await supabase.auth.signOut()
+          await supabase!.auth.signOut()
           navigate('/admin/login', { replace: true })
           return
         }
@@ -98,7 +98,7 @@ export function AdminDashboardPage() {
 
   const signOut = async () => {
     if (!supabase) return
-    await supabase.auth.signOut()
+    await supabase!.auth.signOut()
     navigate('/admin/login', { replace: true })
   }
 
@@ -132,14 +132,14 @@ export function AdminDashboardPage() {
       if (coverFile?.size) coverPath = await uploadMedia(coverFile, 'cover')
       const payload = { title, slug, number, summary, description, position, is_published: isPublished, audio_path: audioPath, cover_path: coverPath, duration_seconds: durationSeconds }
       const result = existing
-        ? await supabase.from('podcasts').update(payload).eq('id', existing.id).select('id').single()
-        : await supabase.from('podcasts').insert(payload).select('id').single()
+        ? await supabase!.from('podcasts').update(payload).eq('id', existing.id).select('id').single()
+        : await supabase!.from('podcasts').insert(payload).select('id').single()
       if (result.error) throw result.error
       const podcastId = result.data.id as string
-      const { error: clearTeacherLinksError } = await supabase.from('podcast_teachers').delete().eq('podcast_id', podcastId)
+      const { error: clearTeacherLinksError } = await supabase!.from('podcast_teachers').delete().eq('podcast_id', podcastId)
       if (clearTeacherLinksError) throw clearTeacherLinksError
       if (podcastDraft.teacherIds.length) {
-        const { error: teacherLinkError } = await supabase.from('podcast_teachers').insert(podcastDraft.teacherIds.map((teacherId) => ({ podcast_id: podcastId, teacher_id: teacherId })))
+        const { error: teacherLinkError } = await supabase!.from('podcast_teachers').insert(podcastDraft.teacherIds.map((teacherId) => ({ podcast_id: podcastId, teacher_id: teacherId })))
         if (teacherLinkError) throw teacherLinkError
       }
       if (existing && audioFile?.size && existing.audio_path) await removeMedia(MEDIA_BUCKETS.audio, existing.audio_path)
@@ -160,7 +160,7 @@ export function AdminDashboardPage() {
     if (!window.confirm(`پادکست «${podcast.title}» حذف شود؟`)) return
     setBusy(true)
     try {
-      const { error } = await supabase.from('podcasts').delete().eq('id', podcast.id)
+      const { error } = await supabase!.from('podcasts').delete().eq('id', podcast.id)
       if (error) throw error
       await Promise.all([removeMedia(MEDIA_BUCKETS.audio, podcast.audio_path), removeMedia(MEDIA_BUCKETS.covers, podcast.cover_path)])
       await fetchAll(); await refresh()
@@ -181,17 +181,17 @@ export function AdminDashboardPage() {
     try {
       let studentId = editingStudentId
       if (studentId) {
-        const { error } = await supabase.from('students').update({ full_name: fullName, class_name: className, role: role || null }).eq('id', studentId)
+        const { error } = await supabase!.from('students').update({ full_name: fullName, class_name: className, role: role || null }).eq('id', studentId)
         if (error) throw error
       } else {
-        const { data, error } = await supabase.from('students').insert({ full_name: fullName, class_name: className, role: role || null }).select('id').single()
+        const { data, error } = await supabase!.from('students').insert({ full_name: fullName, class_name: className, role: role || null }).select('id').single()
         if (error) throw error
         studentId = data.id
       }
-      const { error: clearError } = await supabase.from('podcast_students').delete().eq('student_id', studentId)
+      const { error: clearError } = await supabase!.from('podcast_students').delete().eq('student_id', studentId)
       if (clearError) throw clearError
       if (studentDraft.podcastIds.length) {
-        const { error } = await supabase.from('podcast_students').insert(studentDraft.podcastIds.map((podcastId) => ({ student_id: studentId, podcast_id: podcastId })))
+        const { error } = await supabase!.from('podcast_students').insert(studentDraft.podcastIds.map((podcastId) => ({ student_id: studentId, podcast_id: podcastId })))
         if (error) throw error
       }
       await fetchAll(); await refresh(); setEditingStudentId(null); setStudentDraft(emptyStudent)
@@ -207,7 +207,7 @@ export function AdminDashboardPage() {
     if (!window.confirm(`اطلاعات «${student.full_name}» حذف شود؟`)) return
     setBusy(true)
     try {
-      const { error } = await supabase.from('students').delete().eq('id', student.id)
+      const { error } = await supabase!.from('students').delete().eq('id', student.id)
       if (error) throw error
       await fetchAll(); await refresh(); if (editingStudentId === student.id) { setEditingStudentId(null); setStudentDraft(emptyStudent) }
       notify('success', 'اطلاعات دانش‌آموز حذف شد.')
@@ -222,8 +222,8 @@ export function AdminDashboardPage() {
     setBusy(true)
     try {
       const result = editingTeacherId
-        ? await supabase.from('teachers').update({ full_name: fullName, title: teacherDraft.title }).eq('id', editingTeacherId)
-        : await supabase.from('teachers').insert({ full_name: fullName, title: teacherDraft.title })
+        ? await supabase!.from('teachers').update({ full_name: fullName, title: teacherDraft.title }).eq('id', editingTeacherId)
+        : await supabase!.from('teachers').insert({ full_name: fullName, title: teacherDraft.title })
       if (result.error) throw result.error
       await fetchAll(); await refresh(); setEditingTeacherId(null); setTeacherDraft(emptyTeacher)
       notify('success', 'اطلاعات دبیر ذخیره شد.')
@@ -234,7 +234,7 @@ export function AdminDashboardPage() {
     if (!window.confirm(`اطلاعات «${teacher.full_name}» حذف شود؟`)) return
     setBusy(true)
     try {
-      const { error } = await supabase.from('teachers').delete().eq('id', teacher.id)
+      const { error } = await supabase!.from('teachers').delete().eq('id', teacher.id)
       if (error) throw error
       await fetchAll(); await refresh(); notify('success', 'اطلاعات دبیر حذف شد.')
     } catch (error) { notify('error', error instanceof Error ? error.message : 'حذف دبیر انجام نشد.') }
@@ -254,7 +254,7 @@ export function AdminDashboardPage() {
     try {
       let logoPath = settings.logo_path
       if (logoFile?.size) logoPath = await uploadMedia(logoFile, 'school')
-      const { error } = await supabase.from('school_settings').upsert({ id: 1, school_name: schoolName, school_year: schoolYear, intro_text: introText, guide_teacher_id: guideId, logo_path: logoPath })
+      const { error } = await supabase!.from('school_settings').upsert({ id: 1, school_name: schoolName, school_year: schoolYear, intro_text: introText, guide_teacher_id: guideId, logo_path: logoPath })
       if (error) throw error
       if (logoFile?.size && settings.logo_path) await removeMedia(MEDIA_BUCKETS.school, settings.logo_path)
       await fetchAll(); await refresh(); notify('success', 'تنظیمات مدرسه ذخیره شد.')
