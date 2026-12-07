@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpLeft, CalendarDays, Headphones, Users } from 'lucide-react'
-import { Helmet } from 'react-helmet-async'
+import { Seo } from '../components/Seo'
 import { Link, useParams } from 'react-router-dom'
 import { useSiteData } from '../contexts/SiteDataContext'
 import { PodcastArtwork } from '../components/PodcastArtwork'
@@ -25,7 +25,7 @@ export function PodcastPage() {
   const index = data.podcasts.findIndex((item) => item.id === podcast.id)
   return (
     <>
-    <Helmet><title>{podcast.title} | {data.settings.school_name}</title><meta name="description" content={podcast.summary} /></Helmet>
+    <Seo title={`${podcast.title} | ${data.settings.school_name}`} description={podcast.summary} />
     <main className="podcast-detail-page">
       <div className="detail-top container"><Link to="/" className="back-link"><ArrowRight size={16} /> بازگشت به صفحه اصلی</Link><span>پادکست / قسمت {String(podcast.number).padStart(2, '0')}</span></div>
       <section className="detail-hero container">
