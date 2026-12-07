@@ -30,7 +30,7 @@ export const sampleData: SiteData = {
     { id: 'sample-student-3', full_name: 'ساغر حداد', class_name: 'یازدهم ریاضی', role: null, podcastIds: ['sample-podcast-3'] },
   ],
   teachers: [
-    { id: 'sample-teacher-1', full_name: 'نام دبیر راهنما', title: 'دبیر راهنمای پروژه' },
+    { id: 'sample-teacher-1', full_name: 'خانم سهیلا تباشیر', title: 'دبیر راهنمای پروژه' },
     { id: 'sample-teacher-2', full_name: 'خانم بختیاری', title: 'دبیر مطالعات' },
   ],
   settings: {

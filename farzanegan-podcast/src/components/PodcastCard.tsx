@@ -5,11 +5,12 @@ import { PodcastArtwork } from './PodcastArtwork'
 import { AudioPlayer } from './AudioPlayer'
 import { formatDuration, MEDIA_BUCKETS, publicAssetUrl } from '../lib/media'
 
-type Props = { podcast: Podcast; students: Student[]; teachers: Teacher[]; index: number }
+type Props = { podcast: Podcast; students: Student[]; teachers: Teacher[]; guideTeacher?: Teacher; index: number }
 
-export function PodcastCard({ podcast, students, teachers, index }: Props) {
+export function PodcastCard({ podcast, students, teachers, guideTeacher, index }: Props) {
   const participants = students.filter((student) => student.podcastIds.includes(podcast.id))
-  const episodeTeachers = teachers.filter((teacher) => podcast.teacherIds.includes(teacher.id))
+  const linkedTeachers = teachers.filter((teacher) => podcast.teacherIds.includes(teacher.id))
+  const episodeTeachers = linkedTeachers.length ? linkedTeachers : [guideTeacher ?? { id: 'guide-teacher-fallback', full_name: 'خانم سهیلا تباشیر', title: 'دبیر راهنمای پروژه' }]
   const audioUrl = publicAssetUrl(MEDIA_BUCKETS.audio, podcast.audio_path)
   const coverUrl = publicAssetUrl(MEDIA_BUCKETS.covers, podcast.cover_path)
   return (
@@ -25,7 +26,7 @@ export function PodcastCard({ podcast, students, teachers, index }: Props) {
           <span>همراهان این قسمت</span>
           <p>{participants.length ? participants.map((student) => student.full_name).join('، ') : 'اطلاعات عوامل به‌زودی تکمیل می‌شود'}</p>
         </div>
-        {episodeTeachers.length > 0 && <div className="podcast-card__episode-teacher"><span>همراه آموزشی</span><p>{episodeTeachers.map((teacher) => `${teacher.full_name} · ${teacher.title}`).join('، ')}</p></div>}
+        {episodeTeachers.length > 0 && <div className="podcast-card__episode-teacher"><span>{linkedTeachers.length ? 'همراه آموزشی' : 'دبیر راهنمای پروژه'}</span><p>{episodeTeachers.map((teacher) => `${teacher.full_name} · ${teacher.title}`).join('، ')}</p></div>}
         <AudioPlayer src={audioUrl} duration={podcast.duration_seconds} compact />
         <Link to={`/podcasts/${podcast.slug}`} className="podcast-card__detail">مشاهده جزئیات <ArrowUpLeft size={16} /></Link>
       </div>

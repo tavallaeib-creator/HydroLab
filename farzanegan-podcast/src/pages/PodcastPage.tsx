@@ -19,7 +19,8 @@ export function PodcastPage() {
   )
   const contributors = data.students.filter((student) => student.podcastIds.includes(podcast.id))
   const guideTeacher = data.teachers.find((teacher) => teacher.id === data.settings.guide_teacher_id)
-  const episodeTeachers = data.teachers.filter((teacher) => podcast.teacherIds.includes(teacher.id))
+  const linkedTeachers = data.teachers.filter((teacher) => podcast.teacherIds.includes(teacher.id))
+  const episodeTeachers = linkedTeachers.length ? linkedTeachers : [guideTeacher ?? { id: 'guide-teacher-fallback', full_name: 'خانم سهیلا تباشیر', title: 'دبیر راهنمای پروژه' }]
   const coverUrl = publicAssetUrl(MEDIA_BUCKETS.covers, podcast.cover_path)
   const audioUrl = publicAssetUrl(MEDIA_BUCKETS.audio, podcast.audio_path)
   const index = data.podcasts.findIndex((item) => item.id === podcast.id)
@@ -45,8 +46,8 @@ export function PodcastPage() {
           <div className="detail-credits__block"><span className="eyebrow">THE CONTRIBUTORS</span><h3>همراهان این روایت</h3>
             {contributors.length ? contributors.map((student, i) => <div className="credit-person" key={student.id}><span>{String(i + 1).padStart(2, '0')}</span><div><strong>{student.full_name}</strong><small>{student.class_name}{student.role ? ` · ${student.role}` : ''}</small></div></div>) : <p className="muted-copy">اطلاعات عوامل این قسمت به‌زودی تکمیل می‌شود.</p>}
           </div>
-          {episodeTeachers.map((teacher) => <div className="detail-credits__teacher" key={teacher.id}><span>دبیر همراه این قسمت · {teacher.title}</span><strong>{teacher.full_name}</strong></div>)}
-          <div className="detail-credits__teacher"><span>دبیر راهنمای پروژه</span><strong>{guideTeacher?.full_name || 'نام دبیر راهنما'}</strong></div>
+          {episodeTeachers.map((teacher) => <div className="detail-credits__teacher" key={teacher.id}><span>{linkedTeachers.length ? `دبیر همراه این قسمت · ${teacher.title}` : 'دبیر راهنمای پروژه'}</span><strong>{teacher.full_name}</strong></div>)}
+          <div className="detail-credits__teacher"><span>دبیر راهنمای پروژه</span><strong>{guideTeacher?.full_name || 'خانم سهیلا تباشیر'}</strong></div>
         </aside>
       </section>
       <section className="detail-next"><div className="container detail-next__inner"><div><span className="eyebrow">KEEP LISTENING</span><h2>روایت بعدی را کشف کنید.</h2></div><Link to="/#podcasts" className="button button--primary">همه پادکست‌ها <ArrowUpLeft size={16} /></Link></div></section>

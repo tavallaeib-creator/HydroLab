@@ -66,7 +66,7 @@ export function HomePage() {
               <span className="section-topline__count">{String(data.podcasts.length).padStart(2, '0')} <small>EPISODES</small></span>
             </div>
             {data.podcasts.length ? (
-              <div className="podcast-grid">{data.podcasts.map((podcast, index) => <PodcastCard key={podcast.id} podcast={podcast} students={data.students} teachers={data.teachers} index={index} />)}</div>
+              <div className="podcast-grid">{data.podcasts.map((podcast, index) => <PodcastCard key={podcast.id} podcast={podcast} students={data.students} teachers={data.teachers} guideTeacher={guideTeacher} index={index} />)}</div>
             ) : <div className="empty-state">هنوز پادکستی منتشر نشده است.</div>}
           </div>
         </section>
@@ -77,7 +77,7 @@ export function HomePage() {
               <span className="eyebrow">03 / THE PEOPLE BEHIND IT</span>
               <h2>پشت هر روایت،<br /><span>یک همراهی است.</span></h2>
               <p>این مجموعه حاصل فکر، تلاش و همکاری دانش‌آموزانی است که آموختن را به تجربه‌ای جمعی تبدیل کرده‌اند.</p>
-              <div className="team-intro__teacher"><div className="teacher-symbol"><BookOpen size={22} /></div><div><span>دبیر راهنمای پروژه</span><strong>{guideTeacher?.full_name || 'نام دبیر راهنما'}</strong></div></div>
+              <div className="team-intro__teacher"><div className="teacher-symbol"><BookOpen size={22} /></div><div><span>دبیر راهنمای پروژه</span><strong>{guideTeacher?.full_name || 'خانم سهیلا تباشیر'}</strong></div></div>
             </div>
             <div className="team-list-wrap">
               <div className="team-list-head"><span>نام و نام خانوادگی</span><span>کلاس / مسئولیت</span></div>
