@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react'
-import { formatTime } from '../lib/supabase'
+import { formatTime } from '../lib/media'
 
 type Props = { src: string | null; duration?: number | null; compact?: boolean }
 
