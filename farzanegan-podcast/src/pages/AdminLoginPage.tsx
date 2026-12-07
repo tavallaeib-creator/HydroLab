@@ -31,11 +31,11 @@ export function AdminLoginPage() {
     setError('')
     setBusy(true)
     try {
-      const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
+      const { error: signInError } = await supabase!.auth.signInWithPassword({ email, password })
       if (signInError) throw signInError
-      const { data: isAdmin, error: roleError } = await supabase.rpc('is_admin')
+      const { data: isAdmin, error: roleError } = await supabase!.rpc('is_admin')
       if (roleError || isAdmin !== true) {
-        await supabase.auth.signOut()
+        await supabase!.auth.signOut()
         throw new Error('این حساب اجازه دسترسی به پنل مدیریت را ندارد.')
       }
       navigate('/admin', { replace: true })
