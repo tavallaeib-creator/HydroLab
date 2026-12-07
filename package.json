@@ -1,0 +1,11 @@
+{
+  "name": "farzanegan-podcast-build-wrapper",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "build": "unzip -oq 'farzanegan-podcast-v4-logo (1).zip' -d . && cd farzanegan-podcast && npm install && npm run build"
+  }
+}
