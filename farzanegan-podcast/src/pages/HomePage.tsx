@@ -11,7 +11,7 @@ export function HomePage() {
   return (
     <>
       <Seo title={`روایت صداها | ${data.settings.school_name}`} description="روایت‌هایی از دنیای دانش‌آموزی، به روایت دانش‌آموزان دبیرستان فرزانگان شهرقدس" />
-      {usingSampleData && <div className="sample-notice"><span /> محتوای سایت فعلاً از داده‌های پیش‌فرض پروژه نمایش داده می‌شود؛ برای مدیریت آنلاین، اتصال پایگاه داده لازم است.</div>}
+      {usingSampleData && !loading && <div className="sample-notice"><span /> محتوای سایت فعلاً از داده‌های پیش‌فرض پروژه نمایش داده می‌شود؛ برای مدیریت آنلاین، اتصال پایگاه داده لازم است.</div>}
       <main>
         <section className="hero-section">
           <div className="hero-grid" aria-hidden="true" />
@@ -31,7 +31,7 @@ export function HomePage() {
               <div className="hero-visual__halo hero-visual__halo--two" />
               <div className="hero-visual__orb"><AudioLines size={72} strokeWidth={1} /></div>
               <div className="hero-visual__wave">
-                {Array.from({ length: 45 }, (_, index) => <i key={index} style={{ '--bar': `${Math.max(12, Math.abs(Math.sin(index * 0.53) * Math.cos(index * 0.17)) * 100)}%`, '--delay': `${index * 12}ms` } as CSSProperties & { '--bar': string; '--delay': string }} />)}
+                {Array.from({ length: 24 }, (_, index) => <i key={index} style={{ '--bar': `${Math.max(12, Math.abs(Math.sin(index * 0.53) * Math.cos(index * 0.17)) * 100)}%`, '--delay': `${index * 18}ms` } as CSSProperties & { '--bar': string; '--delay': string }} />)}
               </div>
               <div className="hero-visual__caption"><span>01 — 03</span><span>LISTEN TO OUR STORIES</span></div>
               <div className="hero-visual__side-note">صدا · اندیشه · تجربه</div>
@@ -65,7 +65,7 @@ export function HomePage() {
               <div><span className="eyebrow">02 / THE PODCASTS</span><h2>پادکست‌ها</h2><p>سه روایت، سه نگاه، یک تجربه مشترک.</p></div>
               <span className="section-topline__count">{String(data.podcasts.length).padStart(2, '0')} <small>EPISODES</small></span>
             </div>
-            {loading ? <div className="loading-inline">در حال دریافت محتوا…</div> : data.podcasts.length ? (
+            {data.podcasts.length ? (
               <div className="podcast-grid">{data.podcasts.map((podcast, index) => <PodcastCard key={podcast.id} podcast={podcast} students={data.students} teachers={data.teachers} index={index} />)}</div>
             ) : <div className="empty-state">هنوز پادکستی منتشر نشده است.</div>}
           </div>

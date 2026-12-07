@@ -1,4 +1,4 @@
-import { publicAssetUrl, MEDIA_BUCKETS } from '../lib/supabase'
+import { publicAssetUrl, MEDIA_BUCKETS } from '../lib/media'
 
 type BrandMarkProps = { logoPath?: string | null; compact?: boolean }
 

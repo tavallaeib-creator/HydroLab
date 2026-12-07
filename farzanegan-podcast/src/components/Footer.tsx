@@ -25,7 +25,7 @@ export function Footer() {
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} {data.settings.school_name}</span>
           <span>سال تحصیلی {data.settings.school_year || '—'}</span>
-          <span className="site-footer__credit">ساخته‌شده با اندیشه و خلاقیت دانش‌آموزی</span>
+          <span className="site-footer__credit">طراحی و توسعه: باران تولائی · یازدهم ریاضی</span>
         </div>
       </div>
     </footer>

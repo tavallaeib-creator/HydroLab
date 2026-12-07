@@ -11,7 +11,7 @@ const palettes = [
 export function PodcastArtwork({ number, title, variant = 0, large = false, imageUrl }: Props) {
   const colors = palettes[variant % palettes.length]
   const patternId = `art-grid-${useId().replace(/:/g, '')}`
-  if (imageUrl) return <div className={`podcast-art ${large ? 'podcast-art--large' : ''}`}><img src={imageUrl} alt={`کاور ${title}`} /></div>
+  if (imageUrl) return <div className={`podcast-art ${large ? 'podcast-art--large' : ''}`}><img src={imageUrl} alt={`کاور ${title}`} loading={large ? 'eager' : 'lazy'} decoding="async" fetchPriority={large ? 'high' : 'auto'} /></div>
   return (
     <div className={`podcast-art podcast-art--v${variant % 3} ${large ? 'podcast-art--large' : ''}`} style={{ background: colors.base }}>
       <svg viewBox="0 0 640 420" role="img" aria-label={`طرح گرافیکی ${title}`} preserveAspectRatio="xMidYMid slice">

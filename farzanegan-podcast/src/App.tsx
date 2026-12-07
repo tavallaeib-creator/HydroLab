@@ -1,13 +1,17 @@
-import { useEffect, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { Seo } from './components/Seo'
 import { SiteDataProvider } from './contexts/SiteDataContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
 import { HomePage } from './pages/HomePage'
-import { PodcastPage } from './pages/PodcastPage'
-import { AdminLoginPage } from './pages/AdminLoginPage'
-import { AdminDashboardPage } from './pages/AdminDashboardPage'
+const PodcastPage = lazy(() => import('./pages/PodcastPage').then((module) => ({ default: module.PodcastPage })))
+const AdminLoginPage = lazy(() => import('./pages/AdminLoginPage').then((module) => ({ default: module.AdminLoginPage })))
+const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage').then((module) => ({ default: module.AdminDashboardPage })))
+
+function RouteLoading() {
+  return <div className="loading-inline" role="status">در حال بارگذاری صفحه…</div>
+}
 
 function ScrollManager() {
   const location = useLocation()
@@ -32,9 +36,9 @@ export default function App() {
         <Seo title="دبیرستان فرزانگان شهرقدس | روایت صداها" description="پروژه رسانه‌ای دانش‌آموزان دبیرستان فرزانگان شهرقدس" />
           <Routes>
             <Route path="/" element={<PublicLayout><HomePage /></PublicLayout>} />
-            <Route path="/podcasts/:slug" element={<PublicLayout><PodcastPage /></PublicLayout>} />
-            <Route path="/admin/login" element={<AdminLoginPage />} />
-            <Route path="/admin" element={<AdminDashboardPage />} />
+            <Route path="/podcasts/:slug" element={<Suspense fallback={<RouteLoading />}><PublicLayout><PodcastPage /></PublicLayout></Suspense>} />
+            <Route path="/admin/login" element={<Suspense fallback={<RouteLoading />}><AdminLoginPage /></Suspense>} />
+            <Route path="/admin" element={<Suspense fallback={<RouteLoading />}><AdminDashboardPage /></Suspense>} />
             <Route path="*" element={<PublicLayout><HomePage /></PublicLayout>} />
           </Routes>
       </BrowserRouter>

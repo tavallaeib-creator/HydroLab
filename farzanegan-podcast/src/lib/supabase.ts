@@ -1,11 +1,9 @@
 import { createClient } from '@supabase/supabase-js'
+import { isSupabaseConfigured, supabaseAnonKey, supabaseUrl } from './supabaseConfig'
+import { MEDIA_BUCKETS } from './media'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
-
-export const isSupabaseConfigured = Boolean(
-  supabaseUrl && supabaseAnonKey && !supabaseUrl.includes('YOUR_PROJECT_ID') && !supabaseAnonKey.includes('YOUR_SUPABASE'),
-)
+export { MEDIA_BUCKETS, formatDuration, formatTime, publicAssetUrl } from './media'
+export { isSupabaseConfigured } from './supabaseConfig'
 
 export const supabase = isSupabaseConfigured
   ? createClient(supabaseUrl!, supabaseAnonKey!, {
@@ -13,40 +11,15 @@ export const supabase = isSupabaseConfigured
     })
   : null
 
-export const MEDIA_BUCKETS = {
-  audio: 'podcast-audio',
-  covers: 'podcast-covers',
-  school: 'school-assets',
-} as const
-
-export function publicAssetUrl(bucket: string, path: string | null | undefined): string | null {
-  if (!path) return null
-  // Bundled public assets (for example the initial podcast) work before Supabase is connected.
-  if (path.startsWith('/') || /^https?:\/\//i.test(path)) return path
-  if (!supabase) return null
-  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl
-}
-
-export function formatDuration(seconds: number | null | undefined): string {
-  if (!seconds || !Number.isFinite(seconds)) return '—'
-  const minutes = Math.floor(seconds / 60)
-  const remaining = Math.floor(seconds % 60)
-  return `${minutes}:${String(remaining).padStart(2, '0')}`
-}
-
-export function formatTime(seconds: number): string {
-  if (!Number.isFinite(seconds)) return '0:00'
-  const m = Math.floor(seconds / 60)
-  const s = Math.floor(seconds % 60)
-  return `${m}:${String(s).padStart(2, '0')}`
-}
-
 export async function readAudioDuration(file: File): Promise<number | null> {
   const objectUrl = URL.createObjectURL(file)
   try {
     return await new Promise<number | null>((resolve) => {
       const audio = new Audio()
+      let settled = false
       const finish = (value: number | null) => {
+        if (settled) return
+        settled = true
         audio.removeAttribute('src')
         audio.load()
         resolve(value)

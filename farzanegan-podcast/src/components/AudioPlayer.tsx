@@ -11,6 +11,7 @@ export function AudioPlayer({ src, duration, compact = false }: Props) {
   const [length, setLength] = useState(duration ?? 0)
   const [volume, setVolume] = useState(0.82)
   const [muted, setMuted] = useState(false)
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
     const audio = audioRef.current
@@ -23,15 +24,15 @@ export function AudioPlayer({ src, duration, compact = false }: Props) {
     setPlaying(false)
     setCurrent(0)
     setLength(duration ?? 0)
-    if (audioRef.current) audioRef.current.load()
+    setFailed(false)
   }, [src, duration])
 
   const toggle = async () => {
     const audio = audioRef.current
     if (!audio || !src) return
     if (audio.paused) {
-      try { await audio.play(); setPlaying(true) }
-      catch (error) { console.error('Audio playback failed:', error) }
+      try { setFailed(false); await audio.play(); setPlaying(true) }
+      catch (error) { setFailed(true); console.error('Audio playback failed:', error) }
     } else {
       audio.pause()
       setPlaying(false)
@@ -50,12 +51,13 @@ export function AudioPlayer({ src, duration, compact = false }: Props) {
       <audio
         ref={audioRef}
         src={src}
-        preload="metadata"
+        preload="none"
         onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
         onLoadedMetadata={(event) => setLength(event.currentTarget.duration || duration || 0)}
         onEnded={() => setPlaying(false)}
         onPause={() => setPlaying(false)}
-        onPlay={() => setPlaying(true)}
+        onPlay={() => { setFailed(false); setPlaying(true) }}
+        onError={() => { setFailed(true); setPlaying(false) }}
       />
       <button type="button" className="audio-player__toggle" onClick={() => void toggle()} aria-label={playing ? 'توقف' : 'پخش'}>
         {playing ? <Pause size={18} fill="currentColor" /> : <Play size={18} fill="currentColor" />}
@@ -74,6 +76,7 @@ export function AudioPlayer({ src, duration, compact = false }: Props) {
         />
         <div className="audio-player__times"><span>{formatTime(current)}</span><span>{formatTime(length)}</span></div>
       </div>
+      {failed && <span className="audio-player__error" role="status">بارگذاری فایل صوتی ناموفق بود؛ دوباره تلاش کنید.</span>}
       <div className="audio-player__volume">
         <button type="button" aria-label={muted ? 'فعال‌کردن صدا' : 'بی‌صدا'} onClick={() => setMuted((value) => !value)}>
           {muted || volume === 0 ? <VolumeX size={17} /> : <Volume2 size={17} />}

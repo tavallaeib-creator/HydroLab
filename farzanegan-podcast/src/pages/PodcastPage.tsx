@@ -4,7 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { useSiteData } from '../contexts/SiteDataContext'
 import { PodcastArtwork } from '../components/PodcastArtwork'
 import { AudioPlayer } from '../components/AudioPlayer'
-import { formatDuration, MEDIA_BUCKETS, publicAssetUrl } from '../lib/supabase'
+import { formatDuration, MEDIA_BUCKETS, publicAssetUrl } from '../lib/media'
 
 export function PodcastPage() {
   const { slug } = useParams()

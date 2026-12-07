@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import type { Podcast, Student, Teacher } from '../types'
 import { PodcastArtwork } from './PodcastArtwork'
 import { AudioPlayer } from './AudioPlayer'
-import { formatDuration, MEDIA_BUCKETS, publicAssetUrl } from '../lib/supabase'
+import { formatDuration, MEDIA_BUCKETS, publicAssetUrl } from '../lib/media'
 
 type Props = { podcast: Podcast; students: Student[]; teachers: Teacher[]; index: number }
 
