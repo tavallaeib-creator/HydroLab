@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
-import { Helmet, HelmetProvider } from 'react-helmet-async'
+import { Seo } from './components/Seo'
 import { SiteDataProvider } from './contexts/SiteDataContext'
 import { Header } from './components/Header'
 import { Footer } from './components/Footer'
@@ -26,11 +26,10 @@ function PublicLayout({ children }: { children: ReactNode }) {
 
 export default function App() {
   return (
-    <HelmetProvider>
-      <SiteDataProvider>
-        <BrowserRouter>
-          <ScrollManager />
-          <Helmet><html lang="fa" dir="rtl" /><title>دبیرستان فرزانگان شهرقدس | روایت صداها</title></Helmet>
+    <SiteDataProvider>
+      <BrowserRouter>
+        <ScrollManager />
+        <Seo title="دبیرستان فرزانگان شهرقدس | روایت صداها" description="پروژه رسانه‌ای دانش‌آموزان دبیرستان فرزانگان شهرقدس" />
           <Routes>
             <Route path="/" element={<PublicLayout><HomePage /></PublicLayout>} />
             <Route path="/podcasts/:slug" element={<PublicLayout><PodcastPage /></PublicLayout>} />
@@ -38,8 +37,7 @@ export default function App() {
             <Route path="/admin" element={<AdminDashboardPage />} />
             <Route path="*" element={<PublicLayout><HomePage /></PublicLayout>} />
           </Routes>
-        </BrowserRouter>
-      </SiteDataProvider>
-    </HelmetProvider>
+      </BrowserRouter>
+    </SiteDataProvider>
   )
 }
